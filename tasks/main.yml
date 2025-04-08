@@ -23,25 +23,25 @@
       become_user: root
       ansible.builtin.get_url:
         url: '{{ nats_url }}'
-        dest: '{{ nats_tmp_zip }}'
+        dest: '{{ nats_tmp_archive }}'
         mode: '644'
     - name: Installing andrewrothstein.unarchivedeps
       ansible.builtin.include_role:
         name: andrewrothstein.unarchivedeps
-    - name: Unarchiving {{ nats_tmp_zip }}
+    - name: Unarchiving {{ nats_tmp_archive }}
       become: true
       become_user: root
       ansible.builtin.unarchive:
         remote_src: true
-        src: '{{ nats_tmp_zip }}'
+        src: '{{ nats_tmp_archive }}'
         dest: '{{ nats_parent_install_dir }}'
         creates: '{{ nats_install_dir }}'
   always:
-    - name: Rm {{ nats_tmp_zip }}
+    - name: Rm {{ nats_tmp_archive }}
       become: true
       become_user: root
       ansible.builtin.file:
-        path: '{{ nats_tmp_zip }}'
+        path: '{{ nats_tmp_archive }}'
         state: absent
 - name: Linking {{ nats_link_dir }} to {{ nats_install_dir }}
   become: true

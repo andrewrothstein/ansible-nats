@@ -5,9 +5,9 @@ nats_arch: '{{ nats_arch_map[ansible_architecture] }}'
 nats_platform: '{{ nats_os }}-{{ nats_arch }}'
 
 nats_name: '{{ nats_app }}-{{ nats_ver }}-{{ nats_platform }}'
-nats_zip: '{{ nats_name }}.zip'
-nats_tmp_zip: /tmp/{{ nats_zip }}
-nats_url: '{{ nats_mirror }}/{{ nats_app }}/releases/download/{{ nats_ver }}/{{ nats_zip }}'
+nats_archive: '{{ nats_name }}.{{ nats_archive_type }}'
+nats_tmp_archive: '{{ nats_tmpdir | default("/tmp") }}/{{ nats_archive }}'
+nats_url: '{{ nats_mirror }}/{{ nats_app }}/releases/download/{{ nats_ver }}/{{ nats_archive }}'
 nats_checksum: '{{ nats_checksums[nats_ver][nats_platform] }}'
 
 nats_install_dir: '{{ nats_parent_install_dir }}/{{ nats_name }}'
