@@ -24,6 +24,7 @@
       ansible.builtin.get_url:
         url: '{{ nats_url }}'
         dest: '{{ nats_tmp_archive }}'
+        checksum: '{{ nats_checksum }}'
         mode: '644'
     - name: Installing andrewrothstein.unarchivedeps
       ansible.builtin.include_role:
